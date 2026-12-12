@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: #fffdf9;
+    background-image:
+      radial-gradient(circle at 14% 16%, rgba(251, 146, 60, 0.14), transparent 42%),
+      radial-gradient(circle at 86% 18%, rgba(14, 165, 233, 0.13), transparent 45%),
+      linear-gradient(180deg, #fffdf9 0%, #f8fafc 100%);
+    color: #0f172a;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.96);
+    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.55);
+  }
+  70% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 12px rgba(249, 115, 22, 0);
+  }
+  100% {
+    transform: scale(0.96);
+    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0);
+  }
+}
+
+@keyframes popUpIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mic-pulse {
+  animation: pulseRing 1.6s infinite;
+}
+
+.pop-in {
+  animation: popUpIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
